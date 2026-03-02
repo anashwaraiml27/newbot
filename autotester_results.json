@@ -1,0 +1,86 @@
+{
+  "timestamp": "2026-03-02T10:15:40.236698",
+  "single_file": true,
+  "report": {
+    "file": "C:\\Git Programs\\VoiceBot_Anashwar\\finalbot-current\\call_logs\\2026-02-22_18-12-56_919958793589.json",
+    "overall_score": 76.1,
+    "latency": {
+      "score": 49.4,
+      "details": {
+        "avg_ms": 906,
+        "max_ms": 1503,
+        "p95_ms": 1503,
+        "spikes": 2,
+        "over_target_count": 11,
+        "total_measured": 16
+      }
+    },
+    "turn_taking": {
+      "score": 100,
+      "details": {
+        "dead_air_gaps": 0,
+        "rapid_turns": 0,
+        "consecutive_agent": 2,
+        "consecutive_user": 1
+      }
+    },
+    "robotic": {
+      "score": 100,
+      "details": {
+        "total_agent_messages": 1,
+        "long_responses": 0,
+        "in_call_repeats": 0,
+        "cross_call_repeats": 0,
+        "scripted_markers": 0
+      }
+    },
+    "flow": {
+      "score": 65.0,
+      "details": {
+        "total_messages": 32,
+        "greeting_delivered": false,
+        "rating_collected": false,
+        "confusion_count": 2,
+        "proper_close": false,
+        "hello_disconnects": 0
+      }
+    },
+    "issues": [
+      {
+        "category": "latency",
+        "severity": "MEDIUM",
+        "description": "Average latency 906ms exceeds 800ms target"
+      },
+      {
+        "category": "latency",
+        "severity": "MEDIUM",
+        "description": "2 latency spikes above 1200ms (max: 1503ms)"
+      },
+      {
+        "category": "latency",
+        "severity": "MEDIUM",
+        "description": "P95 latency is 1503ms — indicates inconsistent response time"
+      },
+      {
+        "category": "flow",
+        "severity": "LOW",
+        "description": "No proper greeting detected at call start"
+      },
+      {
+        "category": "flow",
+        "severity": "MEDIUM",
+        "description": "No rating question detected — feedback collection may be incomplete"
+      },
+      {
+        "category": "flow",
+        "severity": "MEDIUM",
+        "description": "User expressed confusion 2x"
+      },
+      {
+        "category": "flow",
+        "severity": "MEDIUM",
+        "description": "No proper closing detected — call may have ended abruptly"
+      }
+    ]
+  }
+}
