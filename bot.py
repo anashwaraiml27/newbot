@@ -103,9 +103,11 @@ os.makedirs(CALL_LOGS_DIR, exist_ok=True)
 # ⚡ Pre-load VAD at module level
 _vad_cfg = CFG.get("vad", {})
 _vad = silero.VAD.load(
-    activation_threshold=_vad_cfg.get("activation_threshold", 0.65),
-    min_silence_duration=_vad_cfg.get("min_silence_duration", 0.70),
-    prefix_padding_duration=_vad_cfg.get("prefix_padding_duration", 0.5),
+    activation_threshold=0.68,      # ignore low background noise
+    min_speech_duration=0.25,       # must speak 250ms to count
+    min_silence_duration=0.35,      # fast endpoint
+    prefix_padding_duration=0.1,    # minimal delay
+    sample_rate=8000,
 )
 
 
@@ -393,9 +395,9 @@ async def entrypoint(ctx: JobContext):
         vad=_vad,
         turn_detection=_td_cfg.get("mode", "stt"),
         preemptive_generation=_td_cfg.get("preemptive_generation", True),
-        min_endpointing_delay=_td_cfg.get("min_endpointing_delay", 0.8),
-        min_interruption_duration=_td_cfg.get("min_interruption_duration", 0.8),
-        min_interruption_words=_td_cfg.get("min_interruption_words", 2),
+        min_endpointing_delay=0.15,
+        min_interruption_duration=0.3,
+        min_interruption_words=1,
     )
 
     # ==============================
@@ -451,11 +453,22 @@ async def entrypoint(ctx: JobContext):
 
     @session.on("user_input_transcribed")
     def on_transcription(ev):
-        if ev.is_final:
-            transcript_log.append({
-            "role": "user",
-            "text": ev.transcript,
-            "timestamp": datetime.now().isoformat()})
+        if not ev.is_final:
+            return
+
+        text = ev.transcript.strip()
+        if not text:
+            return
+
+        transcript.add_user_turn(
+        transcript=text,
+        duration_ms=0)
+
+    # 🔥 Immediately flush to turns
+        transcript.turns.append(transcript._current_turn)
+        transcript._current_turn = {}
+
+        print("👤 USER:", text)
 
 
     # @ctx.room.on("track_subscribed")

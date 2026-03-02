@@ -170,7 +170,7 @@ agent:
 # SIP Trunk
 # ------------------------------------------
 sip:
-  outbound_trunk_id: "ST_BkTtFQHX9ox6"
+  outbound_trunk_id: "ST_kpasJSQUiSFv"
 
 
 # ------------------------------------------
@@ -190,7 +190,7 @@ stt:
 # ------------------------------------------
 llm:
   provider: "groq"              # groq or openai
-  model: "llama-3.1-8b-instant"
+  model: "llama-3.3-70b-versatile"
   # temperature: 0.6            # Uncomment to override (not all providers support this)
   # max_tokens: 150             # Uncomment to override
 
@@ -212,6 +212,8 @@ tts:
 # Voice Activity Detection (Silero VAD)
 # ------------------------------------------
 vad:
+
+
   activation_threshold: 0.5
   min_silence_duration: 0.15
   prefix_padding_duration: 0.1
@@ -219,7 +221,7 @@ vad:
 turn_detection:
   min_endpointing_delay: 0.2
   max_endpointing_delay: 1.0
-  preemptive_generation: False
+  preemptive_generation: True
   # min_endpointing_delay: 0.15
   # min_interruption_duration: 0.1
   # min_interruption_words: 1

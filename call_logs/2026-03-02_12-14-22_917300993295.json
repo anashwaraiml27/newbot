@@ -1,0 +1,96 @@
+{
+  "call_metadata": {
+    "phone_number": "+917300993295",
+    "room_name": "room-LuF5VMncCUzE",
+    "start_time": "2026-03-02T12:14:22.744874",
+    "end_time": "2026-03-02T12:15:46.900777",
+    "duration_seconds": 84,
+    "total_turns": 6,
+    "avg_response_latency_ms": 0,
+    "latencies_ms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "नमस्ते सर, मैं TVS मोटर्स से Aditi बोल रही हूँ। आपकी हाल की सर्विस के संबंध में दो मिनट का feedback लेना था। क्या अभी बात करने के लिए समय है?",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 1,
+      "timestamp": "2026-03-02T12:14:38.827395"
+    },
+    {
+      "role": "agent",
+      "text": "नमस्ते सर, मैं TVS मोटर्स से Aditi बोल रही हूँ। आपकी हाल की सर्विस के संबंध में दो मिनट का feedback लेना था। क्या अभी बात करने के लिए समय है?",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 0,
+      "timestamp": "2026-03-02T12:14:38.870484",
+      "note": "initial_greeting"
+    },
+    {
+      "role": "agent",
+      "text": "सर, मैं आपकी हाल की सर्विस के बारे में जानना चाहती हूँ। सर्विस के बाद गाड़ी अब ठीक चल रही है ना?",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 2,
+      "timestamp": "2026-03-02T12:14:49.589732"
+    },
+    {
+      "role": "user",
+      "text": "ठीक ठीक है आगे",
+      "speech_duration_ms": 0,
+      "timestamp": "2026-03-02T12:15:04.278594"
+    },
+    {
+      "role": "agent",
+      "text": "ठीक है सर, noted. अब मैं आपको पूछना चाहती हूँ, आपको हमारी सर्विस के बारे में कैसा लगा? 0 से 10 के बीच में कितनी रेटिंग देंगे सर?",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 3,
+      "timestamp": "2026-03-02T12:15:04.373516"
+    },
+    {
+      "role": "user",
+      "text": "हाँ हाँ मैं मैं फाइव दूँगा आपको",
+      "speech_duration_ms": 0,
+      "timestamp": "2026-03-02T12:15:08.853624"
+    },
+    {
+      "role": "agent",
+      "text": "सर, बस एक अंदाज़े से number बता दीजिए",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 4,
+      "timestamp": "2026-03-02T12:15:08.913549"
+    },
+    {
+      "role": "agent",
+      "text": "ठीक है सर, 5 की रेटिंग दी है आपने। कृपया बताइए, हम किस क्षेत्र में सुधार कर सकते हैं जिससे आपकी अगली सर्विस एक्सपीरियंस बेहतर हो?",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 5,
+      "timestamp": "2026-03-02T12:15:19.554350"
+    },
+    {
+      "role": "user",
+      "text": "देखो अपनी टीम का बिहेवियर जो है उसपे काम करो आप",
+      "speech_duration_ms": 0,
+      "timestamp": "2026-03-02T12:15:22.033977"
+    },
+    {
+      "role": "agent",
+      "text": "आपको हुई असुविधा के लिए माफी चाहेंगे सर। मैं समझ रही हूँ, हमारी टीम के बिहेवियर में सुधार की जरूरत है। मैं इसे संबंधित टीम तक पहुँचा दूँगी ताकि आगे से इस तरह की समस्या न हो। धन्यवाद सर, आपका फीडबैक हमारे लिए महत्वपूर्ण है।",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 6,
+      "timestamp": "2026-03-02T12:15:38.799670"
+    }
+  ]
+}

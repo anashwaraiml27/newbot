@@ -1,0 +1,168 @@
+{
+  "call_metadata": {
+    "phone_number": "+917300993295",
+    "room_name": "room-pUZwTFPNn2Vo",
+    "start_time": "2026-03-02T11:39:54.458313",
+    "end_time": "2026-03-02T11:42:18.439584",
+    "duration_seconds": 144,
+    "total_turns": 12,
+    "avg_response_latency_ms": 0,
+    "latencies_ms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "नमस्ते सर, मैं TVS मोटर्स से Aditi बोल रही हूँ। आपकी हाल की सर्विस के संबंध में दो मिनट का feedback लेना था। क्या अभी बात करने के लिए समय है?",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 1,
+      "timestamp": "2026-03-02T11:40:10.880849"
+    },
+    {
+      "role": "agent",
+      "text": "नमस्ते सर, मैं TVS मोटर्स से Aditi बोल रही हूँ। आपकी हाल की सर्विस के संबंध में दो मिनट का feedback लेना था। क्या अभी बात करने के लिए समय है?",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 0,
+      "timestamp": "2026-03-02T11:40:10.926452",
+      "note": "initial_greeting"
+    },
+    {
+      "role": "user",
+      "text": "ठीक है।",
+      "speech_duration_ms": 0,
+      "timestamp": "2026-03-02T11:40:32.961897"
+    },
+    {
+      "role": "agent",
+      "text": "सर, मैं आपकी सर्विस का feedback लेने और आपके साथ जुड़ने के लिए बात कर रही हूँ। इसके लिए कुछ प्रश्न पूछना पड़ेगा। आप कृपया ध्यान दें और मुझे बताएं। गाड़ी को सर्विस के बाद ठीक से चलने के बारे में बताइए। सर्विस के बाद गाड़ी अब ठीक चल रही है",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 2,
+      "timestamp": "2026-03-02T11:40:33.030659"
+    },
+    {
+      "role": "user",
+      "text": "गाड़ी सही चल रही है हाँ",
+      "speech_duration_ms": 0,
+      "timestamp": "2026-03-02T11:40:34.981238"
+    },
+    {
+      "role": "agent",
+      "text": "सर, गडी अब ठीक चल रही है ना।\n\nअब मैं आपकी सर्विस के प्रदर्शन के आधार पर एक रेटिंग मांगती हूँ। कृपया 0 से 10 के बीच कितनी rating देंगे?",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 3,
+      "timestamp": "2026-03-02T11:40:35.202522"
+    },
+    {
+      "role": "agent",
+      "text": "सर, 0 से 10 के बीच रेटिंग के लिए बताएं।",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 4,
+      "timestamp": "2026-03-02T11:40:39.748616"
+    },
+    {
+      "role": "agent",
+      "text": "सर, बस एक अंदाज़े से नंबर बता दीजिए, 0 से 10 में।",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 5,
+      "timestamp": "2026-03-02T11:40:47.833340"
+    },
+    {
+      "role": "user",
+      "text": "नंबर क्यों मतलब वो नंबर पे रिप्रेजेंट करता है कौन सा नंबर में",
+      "speech_duration_ms": 0,
+      "timestamp": "2026-03-02T11:40:53.613901"
+    },
+    {
+      "role": "agent",
+      "text": "सर, 10 सबसे अच्छा और 0 सबसे खराब होगा। आपने जो अनुमान लगाया है उसे बता दें।",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 6,
+      "timestamp": "2026-03-02T11:41:01.229242"
+    },
+    {
+      "role": "user",
+      "text": "ये नंबर बताता क्या है मतलब",
+      "speech_duration_ms": 0,
+      "timestamp": "2026-03-02T11:41:08.276676"
+    },
+    {
+      "role": "agent",
+      "text": "सर, बिल्कुल। 0 मतलब कि बहुत खराब,",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 7,
+      "timestamp": "2026-03-02T11:41:08.908501"
+    },
+    {
+      "role": "agent",
+      "text": "सर, अगर आप एक नंबर बताएंगे तो हम समझ जाएंगे कि आपका क्या विचार है। कौन सा नंबर लगाया है वो देखकर हम आपकी शिकायतों या सुझावों को समझ सकेंगे।",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 8,
+      "timestamp": "2026-03-02T11:41:19.821076"
+    },
+    {
+      "role": "user",
+      "text": "अच्छा सही है",
+      "speech_duration_ms": 0,
+      "timestamp": "2026-03-02T11:41:24.019371"
+    },
+    {
+      "role": "agent",
+      "text": "सर, समझ गई। कृपया उस नंबर को 10 से लेकर 0 तक बताएं जिसकी आप अपनी सर्विस के अनुभव से सहमत हैं।",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 9,
+      "timestamp": "2026-03-02T11:41:32.384007"
+    },
+    {
+      "role": "user",
+      "text": "मुझे आप लोगों की ना सर्विसिंग तो सही लगी लेकिन टीम का जो बिहेवियर था वो बहुत ज्यादा खराब था आप लोगों की",
+      "speech_duration_ms": 0,
+      "timestamp": "2026-03-02T11:41:45.861020"
+    },
+    {
+      "role": "agent",
+      "text": "सर, 5 रेटिंग आ गई। ठीक है, अगर आपको लगता है कि स्थान पर सुधार की जरूरत है,",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 10,
+      "timestamp": "2026-03-02T11:41:45.864382"
+    },
+    {
+      "role": "agent",
+      "text": "सर, आपको हुई असुविधा के लिए माफी चाहेंगे। क्या यह समस्या सर्विस के तुरंत बाद शुरू हुई थी?",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 11,
+      "timestamp": "2026-03-02T11:41:54.180913"
+    },
+    {
+      "role": "agent",
+      "text": "Hello sir… kya aap line pe hai?",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 12,
+      "timestamp": "2026-03-02T11:42:08.559735"
+    }
+  ]
+}

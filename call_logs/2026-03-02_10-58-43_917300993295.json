@@ -1,0 +1,126 @@
+{
+  "call_metadata": {
+    "phone_number": "+917300993295",
+    "room_name": "room-eRTauLMy6BCc",
+    "start_time": "2026-03-02T10:58:43.927249",
+    "end_time": "2026-03-02T11:00:49.379059",
+    "duration_seconds": 125,
+    "total_turns": 8,
+    "avg_response_latency_ms": 0,
+    "latencies_ms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "नमस्ते सर, मैं TVS मोटर्स से Aditi बोल रही हूँ। आपकी हाल की सर्विस के संबंध में दो मिनट का feedback लेना था। क्या अभी बात करने के लिए समय है?",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 1,
+      "timestamp": "2026-03-02T10:58:58.755430"
+    },
+    {
+      "role": "agent",
+      "text": "नमस्ते सर, मैं TVS मोटर्स से Aditi बोल रही हूँ। आपकी हाल की सर्विस के संबंध में दो मिनट का feedback लेना था। क्या अभी बात करने के लिए समय है?",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 0,
+      "timestamp": "2026-03-02T10:58:58.839193",
+      "note": "initial_greeting"
+    },
+    {
+      "role": "user",
+      "text": "हाँ हाँ बताइए",
+      "speech_duration_ms": 0,
+      "timestamp": "2026-03-02T10:59:01.002464"
+    },
+    {
+      "role": "agent",
+      "text": "सर, सर्विस के बाद गाड़ी अब ठीक चल रही है ना?",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 2,
+      "timestamp": "2026-03-02T10:59:07.084376"
+    },
+    {
+      "role": "user",
+      "text": "हाँ ठीक चल रही है गाड़ी फिलहाल तो",
+      "speech_duration_ms": 0,
+      "timestamp": "2026-03-02T10:59:11.924232"
+    },
+    {
+      "role": "agent",
+      "text": "बहुत अच्छा है। इसमें सर्विस टीम की जानकारी noted कर ली गई है। अब, आपकी सर्विस के लिए कितनी रेटिंग देंगे सर, 0 से 10 के बीच?",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 3,
+      "timestamp": "2026-03-02T10:59:22.996470"
+    },
+    {
+      "role": "user",
+      "text": "यह भी मेरे को आपकी टीम का मतलब कुछ ज़्यादा खास पसंद नहीं आया था",
+      "speech_duration_ms": 0,
+      "timestamp": "2026-03-02T10:59:35.891851"
+    },
+    {
+      "role": "agent",
+      "text": "समझ गई सर, आपको कुछ बिंदुओं पर सुधार की जरूरत है। ठीक है सर, बताएं कि किस क्षेत्र में हम सुधार कर सकते हैं?",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 4,
+      "timestamp": "2026-03-02T10:59:47.084117"
+    },
+    {
+      "role": "user",
+      "text": "मैं वही कह रहा हूँ आपको अपने बिहेवियर में काम करने की ज़रूरत है आपकी सेल्स टीम को ख़ास करके",
+      "speech_duration_ms": 0,
+      "timestamp": "2026-03-02T10:59:54.590719"
+    },
+    {
+      "role": "agent",
+      "text": "आपको हमारी सेल्स टीम के बिहेवियर से असुविधा हुई थी। इसके लिए माफी चाहेंगे। टीम के बारे में और अधिक जानने के लिए क्या कहना चाहेंगे?",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 5,
+      "timestamp": "2026-03-02T11:00:04.771984"
+    },
+    {
+      "role": "user",
+      "text": "नहीं बस इतना ही कहना है कि काम अपनी टीम में इसमें काम करिए",
+      "speech_duration_ms": 0,
+      "timestamp": "2026-03-02T11:00:09.911374"
+    },
+    {
+      "role": "agent",
+      "text": "समझ लिया सर, धन्यवाद। इसे संबंधित team तक पहुँचा दिया जाएगा। आपका क्या फीडबैक हमारे लिए महत्वपूर्ण है। सर, आपने समय दिया उसके लिए धन्यवाद।",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 6,
+      "timestamp": "2026-03-02T11:00:20.661905"
+    },
+    {
+      "role": "agent",
+      "text": "Hello sir… kya aap line pe hai?",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 7,
+      "timestamp": "2026-03-02T11:00:35.534744"
+    },
+    {
+      "role": "agent",
+      "text": "Hello sir… kya",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 8,
+      "timestamp": "2026-03-02T11:00:49.379020"
+    }
+  ]
+}

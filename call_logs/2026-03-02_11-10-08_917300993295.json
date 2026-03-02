@@ -1,0 +1,135 @@
+{
+  "call_metadata": {
+    "phone_number": "+917300993295",
+    "room_name": "room-L6kQj8eUzq6n",
+    "start_time": "2026-03-02T11:10:08.094520",
+    "end_time": "2026-03-02T11:12:05.315673",
+    "duration_seconds": 117,
+    "total_turns": 9,
+    "avg_response_latency_ms": 0,
+    "latencies_ms": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "transcript": [
+    {
+      "role": "agent",
+      "text": "नमस्ते सर, मैं TVS मोटर्स से Aditi बोल रही हूँ। आपकी हाल की सर्विस के संबंध में दो मिनट का feedback लेना था। क्या अभी बात करने के लिए समय है?",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 1,
+      "timestamp": "2026-03-02T11:10:29.771959"
+    },
+    {
+      "role": "agent",
+      "text": "नमस्ते सर, मैं TVS मोटर्स से Aditi बोल रही हूँ। आपकी हाल की सर्विस के संबंध में दो मिनट का feedback लेना था। क्या अभी बात करने के लिए समय है?",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 0,
+      "timestamp": "2026-03-02T11:10:29.818447",
+      "note": "initial_greeting"
+    },
+    {
+      "role": "user",
+      "text": "बताइए दीदी क्या काम है",
+      "speech_duration_ms": 0,
+      "timestamp": "2026-03-02T11:10:31.280111"
+    },
+    {
+      "role": "agent",
+      "text": "सर, मैं एक मुसाफिर सेवा टीम की हूँ। हम ग्राहकों के अनुभव को सुनने और उनका feedback लेने का काम करते हैं।",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 2,
+      "timestamp": "2026-03-02T11:10:40.009908"
+    },
+    {
+      "role": "user",
+      "text": "हाँ बताइए",
+      "speech_duration_ms": 0,
+      "timestamp": "2026-03-02T11:10:43.810552"
+    },
+    {
+      "role": "agent",
+      "text": "सर, आज आपने हमारे सर्विस सेंटर पर अपनी गाड़ी लाई थी। अब तक गाड़ी ठीक चल रही है ना?",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 3,
+      "timestamp": "2026-03-02T11:10:51.740241"
+    },
+    {
+      "role": "user",
+      "text": "हाँ बढ़िया चल रही है गाड़ी तो",
+      "speech_duration_ms": 0,
+      "timestamp": "2026-03-02T11:10:55.105551"
+    },
+    {
+      "role": "agent",
+      "text": "ठीक है सर, नोटेड। और अब मैं आपकी service के बारे में पूछना चाहती हूँ। कृपया 0 से 10 के बीच कितनी रेटिंग देंगे सर?",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 4,
+      "timestamp": "2026-03-02T11:11:04.694914"
+    },
+    {
+      "role": "user",
+      "text": "मैं फाइव रेटिंग दूँगा आपको",
+      "speech_duration_ms": 0,
+      "timestamp": "2026-03-02T11:11:10.370404"
+    },
+    {
+      "role": "agent",
+      "text": "सर, बस एक अंदाज़े",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 5,
+      "timestamp": "2026-03-02T11:11:10.541524"
+    },
+    {
+      "role": "agent",
+      "text": "ठीक है सर, पांच रेटिंग दर्ज हुई। अब मैं सोचती हूँ कि हम कहां सुधार कर सकते हैं। कृपया बताएं कि हम किस क्षेत्र में बेहतर बनने की कोशिश कर सकते हैं सर?",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 6,
+      "timestamp": "2026-03-02T11:11:21.874239"
+    },
+    {
+      "role": "user",
+      "text": "देखिए पहली बात तो अपनी टीम का बिहेवियर में काम करी है वो मुझे पसंद नहीं आया था",
+      "speech_duration_ms": 0,
+      "timestamp": "2026-03-02T11:11:28.392834"
+    },
+    {
+      "role": "agent",
+      "text": "आपको हुई असुविधा के लिए माफी चाहेंगे। क्या यह समस्या service के तुरंत बाद शुरू हुई थी सर?",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 7,
+      "timestamp": "2026-03-02T11:11:37.062020"
+    },
+    {
+      "role": "agent",
+      "text": "Hello sir… kya aap line pe hai?",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 8,
+      "timestamp": "2026-03-02T11:11:51.644497"
+    },
+    {
+      "role": "agent",
+      "text": "Hello sir… kya aap",
+      "response_latency_ms": 0,
+      "thinking_ms": 0,
+      "turn_number": 9,
+      "timestamp": "2026-03-02T11:12:05.315653"
+    }
+  ]
+}
