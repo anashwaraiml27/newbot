@@ -95,7 +95,7 @@ def cfg(section: str, key: str, default=None):
 # DERIVED CONFIG VALUES
 # ==========================================
 
-SIP_OUTBOUND_TRUNK_ID = cfg("sip", "outbound_trunk_id", "ST_BkTtFQHX9ox6")
+SIP_OUTBOUND_TRUNK_ID = cfg("sip", "outbound_trunk_id", "ST_kpasJSQUiSFv")
 
 CALL_LOGS_DIR = os.path.join(os.path.dirname(__file__), cfg("logging", "call_logs_dir", "call_logs"))
 os.makedirs(CALL_LOGS_DIR, exist_ok=True)
@@ -170,7 +170,7 @@ class CallTranscript:
         self.latencies.append(round(response_latency_ms))
 
         # Auto-save after every turn
-        self.save()
+        asyncio.create_task(asyncio.to_thread(self.save))
 
     def add_agent_text(self, text: str):
         """Record the agent's spoken text from conversation items."""
@@ -376,29 +376,40 @@ async def entrypoint(ctx: JobContext):
     print(os.getenv("GROQ_API_KEY"))
 
     session = AgentSession(
-        stt=sarvam.STT(
-            api_key=os.getenv("SARVAM_API_KEY"),
-            language=_stt_cfg.get("language", "hi-IN"),
-            model=_stt_cfg.get("model", "saarika:v2.5"),
-            # mode=_stt_cfg.get("mode", "codemix"),
-            sample_rate=_stt_cfg.get("sample_rate", 8000),
-            flush_signal=_stt_cfg.get("flush_signal", True),
-            prompt=_stt_cfg.get("prompt", ""),
-        ),
-        llm=_llm_instance,
-        tts=sarvam.TTS(
-            api_key=os.getenv("SARVAM_API_KEY"),
-            target_language_code=_tts_cfg.get("language", "hi-IN"),
-            model=_tts_cfg.get("model", "bulbul:v3"),
-            speaker=_tts_cfg.get("speaker", "anushka"),
-        ),
-        vad=_vad,
-        turn_detection=_td_cfg.get("mode", "stt"),
-        preemptive_generation=_td_cfg.get("preemptive_generation", True),
-        min_endpointing_delay=0.15,
-        min_interruption_duration=0.3,
-        min_interruption_words=1,
-    )
+    stt=sarvam.STT(
+        api_key=os.getenv("SARVAM_API_KEY"),
+        language=_stt_cfg.get("language", "hi-IN"),
+        model=_stt_cfg.get("model", "saarika:v2.5"),
+        sample_rate=_stt_cfg.get("sample_rate", 8000),
+        flush_signal=True,
+        prompt=_stt_cfg.get("prompt", ""),
+    ),
+    llm=_llm_instance,
+    tts=sarvam.TTS(
+        api_key=os.getenv("SARVAM_API_KEY"),
+        target_language_code=_tts_cfg.get("language", "hi-IN"),
+        model=_tts_cfg.get("model", "bulbul:v3"),
+        speaker=_tts_cfg.get("speaker", "anushka"),
+    ),
+    vad=_vad,
+
+    # 🔥 INTERRUPTION CONTROL
+    allow_interruptions=True,
+    discard_audio_if_uninterruptible=True,
+
+    min_interruption_duration=0.6,
+    min_interruption_words=3,
+
+    # 🔥 FAST ENDPOINTING
+    min_endpointing_delay=0.2,
+    max_endpointing_delay=0.6,
+
+    # 🔥 FALSE INTERRUPTION HANDLING
+    false_interruption_timeout=1.0,
+    resume_false_interruption=True,
+
+    preemptive_generation=True,
+)
 
     # ==============================
     # ⏱ Call Logging + Transcript
@@ -998,6 +1009,4 @@ if __name__ == "__main__":
 #             agent_name=cfg("agent", "name", "sip-human-agent"),
 #         )
 #     )
-
-
 
