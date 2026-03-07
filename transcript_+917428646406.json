@@ -1,13 +1,24 @@
 {
   "call_metadata": {
     "phone_number": "+917428646406",
-    "room_name": "room-hCnMvWSV66z3",
-    "start_time": "2026-03-05T10:51:53.179664",
-    "end_time": "2026-03-05T10:52:09.213431",
-    "duration_seconds": 16,
-    "total_turns": 0,
+    "room_name": "room-U5QvmQJtXRHJ",
+    "start_time": "2026-03-07T12:39:27.047991",
+    "end_time": "2026-03-07T12:40:13.990114",
+    "duration_seconds": 47,
+    "total_turns": 2,
     "avg_response_latency_ms": 0,
     "latencies_ms": []
   },
-  "transcript": []
+  "transcript": [
+    {
+      "role": "assistant",
+      "text": "Namaste sir, main Aditi bol rahi hoon TVS Motors se, kya aapke paas thodi der baat karne ka samay hai?",
+      "timestamp": "2026-03-07T12:39:49.700143"
+    },
+    {
+      "role": "assistant",
+      "text": "Hum aapko TVS ki bikes aur scooters ke baare mein jaankari dene ke liye call kar rahe hain, kya aapko bike ya scooter kharidne ki koi yojna hai?",
+      "timestamp": "2026-03-07T12:40:04.072640"
+    }
+  ]
 }
