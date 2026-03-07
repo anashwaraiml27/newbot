@@ -1,13 +1,29 @@
 {
   "call_metadata": {
     "phone_number": "+917300993295",
-    "room_name": "room-zminkJSNsPnu",
-    "start_time": "2026-03-03T10:18:08.775321",
-    "end_time": "2026-03-03T10:19:47.659611",
-    "duration_seconds": 99,
-    "total_turns": 0,
+    "room_name": "room-sesyDuoTGiDw",
+    "start_time": "2026-03-07T04:06:50.254155",
+    "end_time": "2026-03-07T04:07:26.589581",
+    "duration_seconds": 36,
+    "total_turns": 3,
     "avg_response_latency_ms": 0,
     "latencies_ms": []
   },
-  "transcript": []
+  "transcript": [
+    {
+      "role": "assistant",
+      "text": "नमस्ते सर, मैं TVS Motors से Aditi बोल रही हूँ। क्या अभी बात करने के लिए आपके पास एक मिनट है?",
+      "timestamp": "2026-03-07T04:07:02.380551"
+    },
+    {
+      "role": "assistant",
+      "text": "आपको कौन सी बाइक लेनी है?",
+      "timestamp": "2026-03-07T04:07:10.138030"
+    },
+    {
+      "role": "assistant",
+      "text": "अच्छा सर,",
+      "timestamp": "2026-03-07T04:07:23.868847"
+    }
+  ]
 }

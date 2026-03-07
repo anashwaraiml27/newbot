@@ -1,0 +1,13 @@
+{
+  "call_metadata": {
+    "phone_number": "{\"phon \ne_number\":\"+917300993295\"}",
+    "room_name": "room-xTmgF6KYVPSq",
+    "start_time": "2026-03-06T06:31:48.119272",
+    "end_time": "2026-03-06T06:32:22.188079",
+    "duration_seconds": 34,
+    "total_turns": 0,
+    "avg_response_latency_ms": 0,
+    "latencies_ms": []
+  },
+  "transcript": []
+}

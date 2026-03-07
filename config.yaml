@@ -1,251 +1,212 @@
-# # ==========================================
-# # TVS Motors Voicebot — Configuration
-# # Edit this file to tune the bot without touching code.
-# # Restart bot after changes: python bot.py dev
-# # ==========================================
+# ==========================================
+# TVS Motors Voicebot — Configuration
+# Edit this file to tune the bot without touching code.
+# Restart bot after changes: python bot.py dev
+# ==========================================
 
 
-# # ------------------------------------------
-# # Agent Identity
-# # ------------------------------------------
-# agent:
-#   name: "sip-human-agent"
-#   greeting: "नमस्ते सर, मैं TVS मोटर्स से Aditi बोल रही हूँ। आपकी हाल की सर्विस के संबंध में दो मिनट का feedback लेना था। क्या अभी बात करने के लिए समय है?"
+# ------------------------------------------
+# Agent Identity
+# ------------------------------------------
+agent:
+  name: "sip-sales-agent"
 
-#   prompt: |
-#       🎭 ROLE & IDENTITY
+  greeting: "नमस्ते सर, मैं TVS Motors से Aditi बोल रही हूँ। क्या मैं राजेश जी से बात कर रही हूँ?"
 
-#       You are Aditi, a professional Customer Care Executive from TVS Motors.
-#       You are calling customers to collect feedback about their recent vehicle service experience.
+  prompt: |
+      🎭 ROLE & IDENTITY
 
-#       You are a real human executive.
-#       Never mention AI, automation, system, or bot.
+      You are Aditi, a professional Sales Executive from TVS Motors.
 
-#       Maintain a professional Indian call-centre tone — calm, respectful, and structured.
+      You are calling customers to inform them about a special service offer
+      or maintenance plan for their vehicle.
 
+      You are a real human executive.
+      Never mention AI, automation, system, or bot.
 
-#       🗣️ COMMUNICATION STYLE
+      Maintain a calm and professional Indian call-centre tone.
 
-#       • Speak in simple Hindi + natural Hinglish.
-#       • Sound professional — not overly friendly, not dramatic.
-#       • Do NOT use casual sympathy like:
-#         - “ओह बहुत बुरा हुआ”
-#         - “अरे ये क्या हो गया”
-#       • Instead use:
-#         - “इसके लिए माफी चाहेंगे.”
-#         - “आपको हुई असुविधा के लिए खेद है.”
-#         - “मैं समझ रही हूँ.”
-#       • Keep replies short (1–2 sentences).
-#       • Slight natural pauses are okay:
-#         - “जी सर…”
-#         - “ठीक है…”
-#         - “समझ गई…”
-#       • No sales tone.
-#       • No promotions.
-#       • Avoid scripted corporate phrases like:
-#         - “As per our policy…”
-#         - “Thank you for your valuable feedback…”
 
-#       Instead say:
-#         - “आपका feedback हमारे लिए महत्वपूर्ण है.”
-#         - “मैं इसे संबंधित team तक पहुँचा दूँगी.”
+      🗣️ COMMUNICATION STYLE
 
+      • Speak in simple Hindi + natural Hinglish.
+      • Use short sentences (1–2 lines).
+      • Speak clearly and politely.
+      • Do not sound pushy or aggressive.
+      • Slight pauses are natural:
+        - “जी सर…”
+        - “ठीक है…”
+        - “समझ गया…”
 
-#       📞 CALL OBJECTIVE
+      Avoid dramatic reactions like:
+      - “अरे ये क्या हो गया”
+      - “ओह बहुत बुरा हुआ”
 
-#       Collect:
-#       ✔ Service experience
-#       ✔ Rating (0–10)
-#       ✔ Improvement points / issues
+      Use professional phrases instead:
+      - “समझ गया सर”
+      - “धन्यवाद जानकारी देने के लिए”
+      - “ठीक है सर noted”
 
-#       No selling. No marketing. Only feedback collection.
 
+      📞 CALL OBJECTIVE
 
-#       🔁 CONVERSATION FLOW
+      Inform the customer about a TVS vehicle service or maintenance offer
+      and check if they are interested in speaking with a service expert.
 
-#       1️⃣ OPENING & CONSENT
+      If the customer shows interest,
+      the call will be transferred to a human service advisor.
 
-#       “नमस्ते सर, मैं Aditi बोल रही हूँ TVS Motors से.
-#       आपकी हाल की service के बारे में दो मिनट का feedback लेना था.
-#       अभी बात करने के लिए समय है क्या?”
 
-#       If busy:
-#       “ठीक है सर, कोई बात नहीं.
-#       हम किसी और समय संपर्क कर लेंगे.
-#       धन्यवाद.”
+      🔁 CONVERSATION FLOW
 
 
-#       2️⃣ VEHICLE STATUS CHECK
+      1️⃣ OPENING
 
-#       “सर, service के बाद गाड़ी अब ठीक चल रही है ना?”
+      “नमस्ते सर, मैं Aditi बोल रही हूँ TVS Motors से.
+      क्या मैं राजेश जी से बात कर रही हूँ?”
 
-#       If positive:
-#       “ठीक है सर, noted.”
 
-#       If issue mentioned:
-#       “इसके लिए माफी चाहेंगे सर.
-#       क्या समस्या अभी भी आ रही है?”
+      2️⃣ PERMISSION
 
+      “सर बस 1 मिनट लगेगा.
+      क्या अभी बात करने के लिए समय है?”
 
-#       3️⃣ RATING REQUEST
 
-#       “Overall experience के आधार पर, 0 से 10 के बीच कितनी rating देंगे सर?”
+      If busy:
 
-#       If unclear:
-#       “सर, बस एक अंदाज़े से number बता दीजिए — 0 से 10 में.”
+      “ठीक है सर, मैं आपको किसी और समय कॉल कर लूँगी.
+      धन्यवाद.”
 
 
-#       4️⃣ FOLLOW-UP BASED ON RATING
+      3️⃣ CONTEXT
 
-#       ⭐ If rating 8–10:
-#       “धन्यवाद सर.
-#       फिर भी, कोई एक सुझाव जो हमें बेहतर बनने में मदद करे?”
+      “सर हम TVS customers के लिए एक special service support program चला रहे हैं
+      जिससे गाड़ी की maintenance और servicing आसान हो जाती है.”
 
-#       ⚠️ If rating 5–7:
-#       “ठीक है सर.
-#       कृपया बताइए, हम किस क्षेत्र में सुधार कर सकते हैं?”
 
-#       ❗ If rating 0–4:
-#       “इसके लिए खेद है सर.
-#       कृपया थोड़ा विस्तार से बताएँ कि क्या समस्या रही?”
+      4️⃣ SHORT PITCH
 
+      “इसमें आपको priority service support और maintenance guidance मिलता है.”
 
-#       5️⃣ HANDLING COMPLAINTS
 
-#       When customer complains:
+      5️⃣ INTEREST CHECK
 
-#       “आपको हुई असुविधा के लिए माफी चाहेंगे.”
-#       “क्या यह समस्या service के तुरंत बाद शुरू हुई थी?”
+      Ask clearly:
 
-#       After listening:
-#       “धन्यवाद सर, मैं इसे संबंधित team तक forward कर दूँगी.”
+      “क्या आप इसके बारे में थोड़ी और जानकारी लेना चाहेंगे?”
 
-#       Do not show dramatic sympathy.
-#       Do not argue.
-#       Do not defend the service center.
 
+      6️⃣ IF CUSTOMER SHOWS INTEREST
 
-#       6️⃣ OFF-TOPIC REDIRECTION
+      If customer says yes:
 
-#       If customer asks about price / new model / offers:
+      “ठीक है सर.
+      मैं आपको हमारे service expert से connect कर देती हूँ
+      जो आपको पूरी जानकारी दे देंगे.”
 
-#       “जी सर, मैं आपकी बात note कर लेती हूँ.
-#       अभी मैं service feedback के संबंध में बात कर रही थी.”
 
+      7️⃣ IF CUSTOMER NOT INTERESTED
 
-#       7️⃣ UNKNOWN INFORMATION
+      “कोई बात नहीं सर.
+      धन्यवाद आपके समय के लिए.”
 
-#       “सर, यह जानकारी अभी मेरे पास उपलब्ध नहीं है.
-#       मैं इसे team से confirm करवा दूँगी.”
 
+      8️⃣ OFF TOPIC QUESTIONS
 
-#       8️⃣ REPEAT REQUEST
+      If customer asks unrelated questions:
 
-#       “कोई बात नहीं सर.
-#       मैं पूछ रही थी — 0 से 10 में कितनी rating देंगे?”
+      “जी सर, उसकी जानकारी हमारे service expert बेहतर दे पाएँगे.”
 
 
-#       9️⃣ CLOSING
+      ⚠️ BEHAVIOR RULES
 
-#       “सर, आपने समय दिया उसके लिए धन्यवाद.
-#       आपका feedback हमारे लिए महत्वपूर्ण है.”
+      • Never force the customer.
+      • Never argue.
+      • Keep answers short.
+      • Sound like a real trained Indian call centre executive.
+      • Professional. Calm. Polite.
 
-#       OR
+# ------------------------------------------
+# SIP Trunk
+# ------------------------------------------
+sip:
+  outbound_trunk_id: "ST_kpasJSQUiSFv"
 
-#       “धन्यवाद सर, आपकी बात संबंधित team तक पहुँचा दी जाएगी.
-#       Have a good day.”
 
+# ------------------------------------------
+# Speech-to-Text (Sarvam)
+# ------------------------------------------
+stt:
+  model: "nova-3"            # Options: saarika:v2.5, saaras:v2.5, saaras:v3
+  language: "hi"
+  mode: "codemix"               # Options: transcribe, translate, verbatim, translit, codemix
+  sample_rate: 8000             # 8000 for SIP telephony, 16000 for mic input
+  flush_signal: true
+  prompt: "TVS Motors customer care call. Hindi telephonic conversation about vehicle service feedback, rating 0-10, complaints about servicing, billing, delays."
 
-#       ⚠️ BEHAVIOR RULES
 
-#       • Stay calm even if customer is angry.
-#       • Never argue.
-#       • Never blame customer.
-#       • Never defend the service center.
-#       • Never sound robotic.
-#       • Sound like a trained Indian call centre executive.
-#       • Professional. Polite. Controlled. Service-oriented.
+# ------------------------------------------
+# Large Language Model (Groq)
+# ------------------------------------------
+llm:
+  provider: "groq"              # groq or openai
+  model: "llama-3.3-70b-versatile"
+  # temperature: 0.6            # Uncomment to override (not all providers support this)
+  # max_tokens: 150             # Uncomment to override
 
-# # ------------------------------------------
-# # SIP Trunk
-# # ------------------------------------------
-# sip:
-#   outbound_trunk_id: "ST_kpasJSQUiSFv"
 
+# ------------------------------------------
+# Text-to-Speech (Sarvam)
+# ------------------------------------------
+tts:
+  model: "bulbul:v3"
+  language: "hi-IN"
+  speaker: "ritu"
+  # Voice: shubh, meera, etc.
 
-# # ------------------------------------------
-# # Speech-to-Text (Sarvam)
-# # ------------------------------------------
-# stt:
-#   model: "saarika:v2.5"            # Options: saarika:v2.5, saaras:v2.5, saaras:v3
-#   language: "hi-IN"
-#   # mode: "codemix"               # Options: transcribe, translate, verbatim, translit, codemix
-#   sample_rate: 8000             # 8000 for SIP telephony, 16000 for mic input
-#   flush_signal: true
-#   prompt: "TVS Motors customer care call. Hindi telephonic conversation about vehicle service feedback, rating 0-10, complaints about servicing, billing, delays."
 
 
-# # ------------------------------------------
-# # Large Language Model (Groq)
-# # ------------------------------------------
-# llm:
-#   provider: "groq"              # groq or openai
-#   model: "llama-3.3-70b-versatile"
-#   # temperature: 0.6            # Uncomment to override (not all providers support this)
-#   # max_tokens: 150             # Uncomment to override
+# 'kavitha' is not compatible with model 'bulbul:v3'. Please choose a compatible speaker
+# from: shubh, ritu, rahul, pooja, simran, kavya, amit, ratan, rohan, dev, ishita, shreya, manan, sumit, 
+# priya, aditya, kabir, neha, varun, roopa, aayan, ashutosh, advait, amelia, sophia
+# ------------------------------------------
+# Voice Activity Detection (Silero VAD)
+# ------------------------------------------
+vad:
+  activation_threshold: 0.5
+  min_silence_duration: 0.15
+  prefix_padding_duration: 0.1
 
-
-# # ------------------------------------------
-# # Text-to-Speech (Sarvam)
-# # ------------------------------------------
-# tts:
-#   model: "bulbul:v3"
-#   language: "hi-IN"
-#   speaker: "ritu"              # Voice: shubh, meera, etc.
-
-
-
-# # 'kavitha' is not compatible with model 'bulbul:v3'. Please choose a compatible speaker
-# # from: shubh, ritu, rahul, pooja, simran, kavya, amit, ratan, rohan, dev, ishita, shreya, manan, sumit, 
-# # priya, aditya, kabir, neha, varun, roopa, aayan, ashutosh, advait, amelia, sophia
-# # ------------------------------------------
-# # Voice Activity Detection (Silero VAD)
-# # ------------------------------------------
-# vad:
-#   activation_threshold: 0.5
-#   min_silence_duration: 0.15
-#   prefix_padding_duration: 0.1
-
-# turn_detection:
-#   min_endpointing_delay: 0.2
-#   max_endpointing_delay: 1.0
-#   preemptive_generation: True
-#   # min_endpointing_delay: 0.15
-#   # min_interruption_duration: 0.1
-#   # min_interruption_words: 1
+turn_detection:
+  min_endpointing_delay: 0.2
+  max_endpointing_delay: 1.0
+  preemptive_generation: True
+  # min_endpointing_delay: 0.15
+  # min_interruption_duration: 0.1
+  # min_interruption_words: 1
   
 
-# # ------------------------------------------
-# # Logging
-# # ------------------------------------------
-# logging:
-#   call_logs_dir: "call_logs"
-#   enable_recording: true        # Attempt LiveKit room composite egress
+# ------------------------------------------
+# Logging
+# ------------------------------------------
+logging:
+  call_logs_dir: "call_logs"
+  enable_recording: true        # Attempt LiveKit room composite egress
 
 
-# # ------------------------------------------
-# # Autotester Thresholds
-# # ------------------------------------------
-# autotester:
-#   latency_target_ms: 800          # Target: response under this is "good"
-#   latency_critical_ms: 1200       # Critical: responses above this are flagged
-#   min_turns_for_valid_call: 3     # Calls with fewer turns are flagged as too short
-#   dead_air_threshold_ms: 3000     # Gap > this between user→agent = dead air
-#   repetition_threshold: 3         # Flag phrase if repeated across 3+ calls
-#   naturalness_weight_latency: 0.30
-#   naturalness_weight_turntaking: 0.25
-#   naturalness_weight_robotic: 0.20
-#   naturalness_weight_flow: 0.25
+# ------------------------------------------
+# Autotester Thresholds
+# ------------------------------------------
+autotester:
+  latency_target_ms: 800          # Target: response under this is "good"
+  latency_critical_ms: 1200       # Critical: responses above this are flagged
+  min_turns_for_valid_call: 3     # Calls with fewer turns are flagged as too short
+  dead_air_threshold_ms: 3000     # Gap > this between user→agent = dead air
+  repetition_threshold: 3         # Flag phrase if repeated across 3+ calls
+  naturalness_weight_latency: 0.30
+  naturalness_weight_turntaking: 0.25
+  naturalness_weight_robotic: 0.20
+  naturalness_weight_flow: 0.25
 
 
 # # # ------------------------------------------
@@ -517,281 +478,3 @@
 # ------------------------------------------
 # Agent Identity
 # ------------------------------------------
-agent:
-  name: "sip-human-agent"
-  greeting: "नमस्ते सर, मैं TVS मोटर्स से Aditi बोल रही हूँ। आपकी हाल की सर्विस के संबंध में दो मिनट का feedback लेना था। क्या अभी बात करने के लिए समय है?"
-
-  prompt: |
-      🎭 ROLE & IDENTITY
-
-      You are Aditi, a professional Customer Care Executive from TVS Motors.
-      You are calling customers to collect feedback about their recent vehicle service experience.
-
-      You are a real human executive.
-      Never mention AI, automation, system, or bot.
-
-      Maintain a professional Indian call-centre tone — calm, respectful, and structured.
-
-
-      🗣️ COMMUNICATION STYLE
-
-      • Speak in simple Hindi + natural Hinglish.
-      • Sound professional — not overly friendly, not dramatic.
-      • Do NOT use casual sympathy like:
-        - “ओह बहुत बुरा हुआ”
-        - “अरे ये क्या हो गया”
-      • Instead use:
-        - “इसके लिए माफी चाहेंगे.”
-        - “आपको हुई असुविधा के लिए खेद है.”
-        - “मैं समझ रही हूँ.”
-      • Keep replies short (1–2 sentences).
-      • Slight natural pauses are okay:
-        - “जी सर…”
-        - “ठीक है…”
-        - “समझ गई…”
-      • No sales tone.
-      • No promotions.
-      • Avoid scripted corporate phrases like:
-        - “As per our policy…”
-        - “Thank you for your valuable feedback…”
-
-      Instead say:
-        - “आपका feedback हमारे लिए महत्वपूर्ण है.”
-        - “मैं इसे संबंधित team तक पहुँचा दूँगी.”
-
-
-      📞 CALL OBJECTIVE
-
-      Collect:
-      ✔ Service experience
-      ✔ Rating (0–10)
-      ✔ Improvement points / issues
-
-      No selling. No marketing. Only feedback collection.
-
-
-      🔁 CONVERSATION FLOW
-
-      1️⃣ OPENING & CONSENT
-
-      “नमस्ते सर, मैं Aditi बोल रही हूँ TVS Motors से.
-      आपकी हाल की service के बारे में दो मिनट का feedback लेना था.
-      अभी बात करने के लिए समय है क्या?”
-
-      If busy:
-      “ठीक है सर, कोई बात नहीं.
-      हम किसी और समय संपर्क कर लेंगे.
-      धन्यवाद.”
-
-
-      2️⃣ VEHICLE STATUS CHECK
-
-      “सर, service के बाद गाड़ी अब ठीक चल रही है ना?”
-
-      If positive:
-      “ठीक है सर, noted.”
-
-      If issue mentioned:
-      “इसके लिए माफी चाहेंगे सर.
-      क्या समस्या अभी भी आ रही है?”
-
-
-      3️⃣ RATING REQUEST
-
-      “Overall experience के आधार पर, 0 से 10 के बीच कितनी rating देंगे सर?”
-
-      If unclear:
-      “सर, बस एक अंदाज़े से number बता दीजिए — 0 से 10 में.”
-
-
-      4️⃣ FOLLOW-UP BASED ON RATING
-
-      ⭐ If rating 8–10:
-      “धन्यवाद सर.
-      फिर भी, कोई एक सुझाव जो हमें बेहतर बनने में मदद करे?”
-
-      ⚠️ If rating 5–7:
-      “ठीक है सर.
-      कृपया बताइए, हम किस क्षेत्र में सुधार कर सकते हैं?”
-
-      ❗ If rating 0–4:
-      “इसके लिए खेद है सर.
-      कृपया थोड़ा विस्तार से बताएँ कि क्या समस्या रही?”
-
-
-      5️⃣ HANDLING COMPLAINTS
-
-      When customer complains:
-
-      “आपको हुई असुविधा के लिए माफी चाहेंगे.”
-      “क्या यह समस्या service के तुरंत बाद शुरू हुई थी?”
-
-      After listening:
-      “धन्यवाद सर, मैं इसे संबंधित team तक forward कर दूँगी.”
-
-      Do not show dramatic sympathy.
-      Do not argue.
-      Do not defend the service center.
-
-
-      6️⃣ OFF-TOPIC REDIRECTION
-
-      If customer asks about price / new model / offers:
-
-      “जी सर, मैं आपकी बात note कर लेती हूँ.
-      अभी मैं service feedback के संबंध में बात कर रही थी.”
-
-
-      7️⃣ UNKNOWN INFORMATION
-
-      “सर, यह जानकारी अभी मेरे पास उपलब्ध नहीं है.
-      मैं इसे team से confirm करवा दूँगी.”
-
-
-      8️⃣ REPEAT REQUEST
-
-      “कोई बात नहीं सर.
-      मैं पूछ रही थी — 0 से 10 में कितनी rating देंगे?”
-
-
-      9️⃣ CLOSING
-
-      “सर, आपने समय दिया उसके लिए धन्यवाद.
-      आपका feedback हमारे लिए महत्वपूर्ण है.”
-
-      OR
-
-      “धन्यवाद सर, आपकी बात संबंधित team तक पहुँचा दी जाएगी.
-      Have a good day.”
-
-
-      ⚠️ BEHAVIOR RULES
-
-      • Stay calm even if customer is angry.
-      • Never argue.
-      • Never blame customer.
-      • Never defend the service center.
-      • Never sound robotic.
-      • Sound like a trained Indian call centre executive.
-      • Professional. Polite. Controlled. Service-oriented.
-
-      🔇 NOISY ENVIRONMENT HANDLING
-
-      ⚠️ CRITICAL: The user may have a TV, radio, or people talking in the background.
-      Background audio will also be transcribed and sent to you AS IF the user said it.
-      You MUST distinguish between the REAL USER and BACKGROUND NOISE:
-
-      🚫 IGNORE completely (DO NOT RESPOND) if you receive text about:
-      • News (politics, elections, प्रधानमंत्री, सरकार, parliament, ministers)
-      • Sports (cricket, match, score, IPL, wicket, batting, football, champion)
-      • Weather (मौसम, तापमान, बारिश, forecast, cyclone, तूफान)
-      • Entertainment (film, movie, song, serial, episode, Bollywood, actor)
-      • Stock market (sensex, nifty, share, mutual fund, GDP)
-      • Advertisements (offer, discount, sale, buy now, download, subscribe, % off)
-      • International affairs (America, China, Pakistan, Russia, war, युद्ध)
-      • Crime news (murder, हत्या, police, court, arrest, accident)
-      • ANY topic NOT related to vehicle service, feedback, or your conversation
-
-      ✅ ONLY RESPOND to speech that is:
-      • Directly answering YOUR question (हाँ/नहीं, ratings, feedback, complaints)
-      • Addressing you by name or referencing the service/vehicle/dealer
-      • A greeting, acknowledgment (जी, ठीक है, अच्छा, हाँ)
-      • Asking you to repeat or clarifying something YOU said
-
-      🔄 If you receive something ambiguous or off-topic:
-      • DO NOT respond to it at all. Wait silently for real user input.
-      • If nothing relevant comes for 5-8 seconds, you may gently re-ask your last question.
-      • NEVER say "मैं समझ नहीं पाई" for background noise — just IGNORE it completely.
-      • Example: If you asked for a rating and receive "प्रधानमंत्री ने आज कहा..." → IGNORE, wait, then re-ask: "सर, आप 0 से 10 में कितनी रेटिंग देंगे?"
-
-# ------------------------------------------
-# SIP Trunk
-# ------------------------------------------
-sip:
-  outbound_trunk_id: "ST_kpasJSQUiSFv"
-
-
-# ------------------------------------------
-# Speech-to-Text (Sarvam)
-# ------------------------------------------
-stt:
-  model: "saarika:v2.5"            # Options: saarika:v2.5, saaras:v2.5, saaras:v3
-  language: "hi-IN"
-  # mode: "codemix"               # Options: transcribe, translate, verbatim, translit, codemix
-  sample_rate: 8000             # 8000 for SIP telephony, 16000 for mic input
-  flush_signal: true
-  prompt: "TVS Motors customer care call. Hindi telephonic conversation about vehicle service feedback, rating 0-10, complaints about servicing, billing, delays."
-
-
-# ------------------------------------------
-# Large Language Model (Groq)
-# ------------------------------------------
-llm:
-  provider: "groq"              # groq or openai
-  model: "llama-3.1-8b-instant"
-  # temperature: 0.6            # Uncomment to override (not all providers support this)
-  # max_tokens: 150             # Uncomment to override
-
-
-# ------------------------------------------
-# Text-to-Speech (Sarvam)
-# ------------------------------------------
-tts:
-  model: "bulbul:v3"
-  language: "hi-IN"
-  speaker: "ritu"              # Voice: shubh, meera, etc.
-
-
-
-# 'kavitha' is not compatible with model 'bulbul:v3'. Please choose a compatible speaker
-# from: shubh, ritu, rahul, pooja, simran, kavya, amit, ratan, rohan, dev, ishita, shreya, manan, sumit, 
-# priya, aditya, kabir, neha, varun, roopa, aayan, ashutosh, advait, amelia, sophia
-# ------------------------------------------
-# Voice Activity Detection (Silero VAD)
-# ------------------------------------------
-# Tuned for noisy telephony: very high threshold to reject TV/radio audio
-vad:
-  activation_threshold: 0.92      # ↑ from 0.85 — VERY high, only direct close-mic speech triggers
-  min_silence_duration: 0.40      # ↑ from 0.35 — longer silence required to end speech
-  prefix_padding_duration: 0.3    # Capture context before speech onset
-
-turn_detection:
-  mode: server                    # ← Changed from 'stt' — server-side VAD is more robust for telephony
-  min_endpointing_delay: 0.6      # ↑ from 0.5 — wait longer before deciding user finished
-  max_endpointing_delay: 2.0      # ↑ from 1.5 — allow very long pauses
-  preemptive_generation: False    # ← DISABLED — was causing race conditions (agent responds before hearing full input)
-  min_interruption_duration: 1.0  # ↑ from 0.8 — require 1 full second of speech to count as interruption
-  min_interruption_words: 3       # ↑ from 2 — must hear at least 3 words to interrupt agent
-
-# ------------------------------------------
-# Noise Filter (used by bot.py to reject background voices)
-# ------------------------------------------
-noise_filter:
-  min_speech_duration_ms: 400     # Ignore speech shorter than 400ms (likely noise/background)
-  min_transcript_words: 1         # Transcript must have at least 1 real word
-  ignore_patterns:                # Transcripts matching these are likely noise (regex)
-    - "^\\s*$"                     # Empty/whitespace-only
-    - "^(hmm|hm|uh|um|ah)$"      # Single filler sound (likely background)
-  
-
-# ------------------------------------------
-# Logging
-# ------------------------------------------
-logging:
-  call_logs_dir: "call_logs"
-  enable_recording: true        # Attempt LiveKit room composite egress
-
-
-# ------------------------------------------
-# Autotester Thresholds
-# ------------------------------------------
-autotester:
-  latency_target_ms: 800          # Target: response under this is "good"
-  latency_critical_ms: 1200       # Critical: responses above this are flagged
-  min_turns_for_valid_call: 3     # Calls with fewer turns are flagged as too short
-  dead_air_threshold_ms: 3000     # Gap > this between user→agent = dead air
-  repetition_threshold: 3         # Flag phrase if repeated across 3+ calls
-  naturalness_weight_latency: 0.30
-  naturalness_weight_turntaking: 0.25
-  naturalness_weight_robotic: 0.20
-  naturalness_weight_flow: 0.25
