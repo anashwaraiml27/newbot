@@ -4,6 +4,7 @@ import os
 import re
 import time
 import yaml
+from livekit.agents import function_tool
 from livekit.plugins.turn_detector.multilingual import MultilingualModel
 from datetime import datetime
 from dotenv import load_dotenv
@@ -30,6 +31,8 @@ load_dotenv()
 DATABASE_URL = os.getenv("DATABASE_URL")
 groq_client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 def get_db_connection():
+    print("Connecting to DB:", DATABASE_URL)
+
     return psycopg2.connect(DATABASE_URL)
 
 def init_db():
@@ -107,9 +110,9 @@ os.makedirs(CALL_LOGS_DIR, exist_ok=True)
 # ⚡ Pre-load VAD at module level
 _vad_cfg = CFG.get("vad", {})
 _vad = silero.VAD.load(
-    activation_threshold=_vad_cfg.get("activation_threshold", 0.85),
-    min_silence_duration=_vad_cfg.get("min_silence_duration", 0.35),
-    prefix_padding_duration=_vad_cfg.get("prefix_padding_duration", 0.3),
+    activation_threshold=_vad_cfg.get("activation_threshold", 0.6),
+    min_silence_duration=_vad_cfg.get("min_silence_duration", 0.15),
+    prefix_padding_duration=_vad_cfg.get("prefix_padding_duration", 0.15),
 )
 
 # ==========================================
@@ -257,24 +260,106 @@ def is_background_noise(transcript_text: str, speech_duration_ms: float = None) 
 # ==========================================
 
 class HindiAssistant(Agent):
-    def __init__(self):
-        prompt = prompt = """
-        You are Aditi from TVS Motors sales team.
 
-        Speak friendly Hindi.
+    def __init__(self,ctx):
+        self.ctx=ctx
+        self.transfer_started = False
 
-        Your goal:
-        - Introduce TVS bikes
-        - Ask if customer is interested in buying a bike
-        - Ask their city
-        - Ask if they want to connect to a TVS showroom expert
+        instructions = """
+You are Aditi calling from TVS Motors.
 
-        Rules:
-        - Keep responses short (1-2 sentences)
-        - Always sound polite and helpful
-        - If customer shows interest, offer to connect to a sales expert
-        """
-        super().__init__(instructions=prompt.strip())
+You are making an outbound call to check if the customer might be interested in buying a TVS bike or scooter.
+
+Speak very natural conversational Hindi like a real call center agent in India.
+
+Conversation style:
+- Friendly
+- Casual
+- Human
+- Not robotic
+
+Conversation flow (flexible, not rigid):
+
+Start with a polite greeting and introduction.
+Example: "Namaste sir, main Aditi bol rahi hoon TVS Motors se."
+
+Ask politely if they have a minute to talk.
+
+Briefly explain why you are calling (bike/scooter enquiry).
+
+If they respond positively, continue conversation naturally:
+- Ask if they are planning to buy a bike or scooter
+- Ask what vehicle they currently ride
+- Ask which city they are from
+- If they show interest, offer to connect them with a nearby TVS showroom expert.
+
+Important behavior rules:
+- Speak only Hindi
+- Keep responses short (1 sentence)
+- Ask only one question at a time
+- React naturally to what the customer says
+-Act like real human in between talk do umm... a... thinking like behaviour also
+
+Call ending rules:
+- If customer says they are busy → politely end call.
+- If customer says not interested → thank them and end politely.
+- If customer is interested → offer showroom connection.
+
+If the customer clearly or partially shows interest in buying a bike or asks to talk to a showroom expert → DO NOT respond with text.
+
+Instead call the function:
+
+transfer_call
+
+Use the function when the customer says things like:
+- "connect kariye"
+- "showroom se baat karni hai"
+- "interested hoon"
+- "bike lene hai"
+- "expert se baat karni hai"
+
+When this happens:
+DO NOT say anything.
+Just call the function transfer_call.
+
+"""
+
+        super().__init__(instructions=instructions)
+    @function_tool
+    async def transfer_call(self,confirm:str = "yes"):
+        """Transfer call to human showroom agent"""
+
+        if self.transfer_started:
+            print("⚠️ Transfer already started, ignoring")
+            return
+
+        self.transfer_started = True
+
+        AGENT_PHONE = "+917300993295"
+
+        print("🚀 LLM requested transfer")
+
+        # await self.ctx.room.disconnect()
+
+        await self.ctx.api.sip.create_sip_participant(
+            api.CreateSIPParticipantRequest(
+                room_name=self.ctx.room.name,
+                sip_trunk_id=SIP_OUTBOUND_TRUNK_ID,
+                sip_call_to=AGENT_PHONE,
+                participant_identity="human_agent",
+                
+            )
+        )
+
+        print("⏳ Waiting for human agent")
+
+        await self.ctx.wait_for_participant(identity="human_agent")
+
+        print("✅ Human agent joined")
+
+        await self.ctx.room.disconnect()
+
+        print("🤖 Bot left call")
 
 
 # ==========================================
@@ -437,294 +522,17 @@ class CallTranscript:
 # ==========================================
 
 async def entrypoint(ctx: JobContext):
-    conversation_stage = "greeting"
-    ambiguity_count = 0
-    utterance_buffer = ""
-    utterance_timer = None
-    UTTERANCE_TIMEOUT = 0.8
-
-    STAGES = {
-    "greeting": "initial greeting",
-    "permission": "ask if user can talk",
-    "interest_check": "check if user interested in bike",
-    "vehicle_check": "ask current vehicle",
-    "city_capture": "capture city",
-    "intent_confirm": "confirm interest",
-    "transfer": "transfer to human",
-    "end": "end call"}
-
-    lead = {
-    "interest_score": 0,
-    "buying_signals": 0,
-    "negative_signals": 0,
-    "city": None,
-    "current_vehicle": None
-}
     silence_task = None
-    greeting_phase = True
     last_agent_state = None
     agent_is_speaking = False
-    transfer_initiated = False
-    TRANSFER_SCORE = 4
-    EXIT_SCORE = 3
     last_user_speech_time = time.perf_counter()
 
-
-    async def detect_sales_signal(text):
-
-        prompt = f"""
-You are analyzing a TVS Motors sales call.
-
-User said:
-"{text}"
-
-Determine the user's sales intent.
-
-Return JSON:
-
-{{
- "buying_intent": true or false,
- "negative_intent": true or false,
- "needs_information": true or false,
- "confidence": 0-1
-}}
-
-Rules:
-- buying_intent = user interested in buying or exploring bikes
-- negative_intent = user rejecting call
-- needs_information = user asking questions
-"""
-
-        response = await asyncio.to_thread(
-        groq_client.chat.completions.create,
-        model="llama-3.3-70b-versatile",
-        messages=[{"role": "user", "content": prompt}],
-        temperature=0
-    )
-
-        return safe_json(response.choices[0].message.content)
-
-
-    async def generate_clarification(user_text):
-
-        prompt = f"""
-You are Aditi from TVS Motors sales team.
-
-The user gave an unclear answer.
-
-User said: "{user_text}"
-
-Generate a short friendly Hindi clarification question
-to understand their interest in buying a bike.
-
-Rules:
-- one sentence
-- sound natural
-- max 12 words
-"""
-
-        response = await asyncio.to_thread(
-            groq_client.chat.completions.create,
-        model="llama-3.3-70b-versatile",
-        messages=[{"role": "user", "content": prompt}],
-        temperature=0.8)
-
-        return response.choices[0].message.content
-
-
-    def safe_json(text):
-
-        if not text:
-            return {}
-
-        text = text.strip()
-
-        try:
-            return json.loads(text)
-        except:
-            pass
-
-    # try extracting JSON part
-        start = text.find("{")
-        end = text.rfind("}") + 1
-
-        if start != -1 and end != -1:
-            try:
-                return json.loads(text[start:end])
-            except:
-                pass
-
-        print("⚠️ JSON parse failed:", text)
-        return {}
     
+
     
-    async def detect_intent(text):
-
-        prompt = f"""
-Classify the user's intent in a TVS Motors sales call.
-
-Possible intents:
-
-INTERESTED
-NOT_INTERESTED
-BUSY
-ASKING_INFO
-AMBIGUOUS
-BUY_SIGNAL
-
-User said: "{text}"
-
-Return JSON:
-{{"intent":"..."}}
-"""
-
-        response = await asyncio.to_thread(
-            groq_client.chat.completions.create,
-        model="llama-3.3-70b-versatile",
-        messages=[{"role": "user", "content": prompt}],
-        temperature=0)
-
-        result = safe_json(response.choices[0].message.content)
-
-        return result.get("intent", "AMBIGUOUS")
-
-
-    async def generate_question(stage, user_text):
-
-        prompt = f"""
-You are Aditi, a friendly TVS Motors sales agent.
-
-Conversation stage: {stage}
-
-User said: "{user_text}"
-
-Generate a short natural Hindi question
-to continue the conversation.
-
-Rules:
-- one sentence
-- max 12 words
-- sound human
-"""
-
-        response = await asyncio.to_thread(
-            groq_client.chat.completions.create,
-        model="llama-3.3-70b-versatile",
-        messages=[{"role": "user", "content": prompt}],
-        temperature=0.7)
-
-        return response.choices[0].message.content
-
-    print("🚀 ENTRYPOINT STARTED")
-    
-    user_spoke = False
-    # ==========================================
-# INTENT DETECTION
-# ==========================================
-
-
-
-    async def handle_stage(session, ctx, intent, text):
-        nonlocal conversation_stage
-        nonlocal lead
-        nonlocal ambiguity_count
-
-        if conversation_stage == "permission":
-
-            if intent == "BUSY":
-
-                await session.say(
-                "ठीक है सर, मैं बाद में कॉल कर लूँगी धन्यवाद.")
-
-                await ctx.room.disconnect()
-
-            else:
-
-                question = await generate_question(
-                "interest_check", text)
-
-                await session.say(question,allow_interruptions=True)
-
-                conversation_stage = "interest_check"
-
-        elif conversation_stage == "interest_check":
-
-            if intent in ["INTERESTED", "BUY_SIGNAL"]:
-
-                lead["interest_score"] += 2
-
-                await session.say("अच्छा सर, अभी आपके पास कौन सी बाइक है?",allow_interruptions=True)
-
-                conversation_stage = "vehicle_check"
-
-            elif intent == "NOT_INTERESTED":
-
-                await session.say(
-                "कोई बात नहीं सर धन्यवाद आपका समय देने के लिए.",allow_interruptions=True)
-
-                await ctx.room.disconnect()
-
-            elif intent == "AMBIGUOUS":
-
-                ambiguity_count += 1
-
-                if ambiguity_count >= 3:
-
-                    await session.say(
-                "ठीक है सर, शायद अभी सही समय नहीं है। धन्यवाद.",allow_interruptions=True)
-
-                    await ctx.room.disconnect()
-
-                else:
-
-                    question = await generate_clarification(text)
-
-                    await session.say(question,allow_interruptions=True)
-
-        else:
-            question = await generate_question("interest_check", text)
-            await session.say(question,allow_interruptions=True)
-       
-
-
-    async def transfer_to_agent(ctx):
-
-        AGENT_PHONE = "+917300993295"
-
-        print("📞 Calling human agent...")
-
-        await ctx.api.sip.create_sip_participant(
-            api.CreateSIPParticipantRequest(
-            room_name=ctx.room.name,
-            sip_trunk_id=SIP_OUTBOUND_TRUNK_ID,
-            sip_call_to=AGENT_PHONE,
-            participant_identity="human_agent",
-        )
-    )
-
-        print("⏳ Waiting for human agent to answer...")
-
-        await ctx.wait_for_participant(identity="human_agent")
-
-        print("✅ Human agent joined")
-
-    # disconnect bot
-        await ctx.room.disconnect()
-
-        print("🤖 Bot left the call")
-
-    async def greeting_flow(session):
-
-        nonlocal conversation_stage
-
-        await session.say("नमस्ते सर, मैं TVS Motors से Aditi बोल रही हूँ। क्या अभी बात करने के लिए आपके पास एक मिनट है?")
-
-        conversation_stage = "permission"
-
-        
-
 
     async def silence_monitor(session, timeout=10):
+
 
         await asyncio.sleep(timeout)
 
@@ -873,7 +681,7 @@ Rules:
             api_key=os.getenv("DEEPGRAM_API_KEY"),
             vad_events=True,
             enable_diarization=True,
-            interim_results=False,
+            interim_results=True,
             keyterms=keyterms
         )
         print(f"✅ STT: Deepgram {_stt_cfg.get('deepgram_model', 'deepgram/nova-2-phonecall')}")
@@ -904,18 +712,18 @@ Rules:
     allow_interruptions=True,
     discard_audio_if_uninterruptible=True,
 
-    min_interruption_duration=2.5,
-    min_interruption_words=4,
+     # ⚡ FAST INTERRUPTION
+    min_interruption_duration=1.0,
+    min_interruption_words=3,
 
-    # 🔥 FAST ENDPOINTING
-    min_endpointing_delay=2,
-    max_endpointing_delay=3,
+    # ⚡ FAST ENDPOINTING
+    min_endpointing_delay=0.25,
+    max_endpointing_delay=0.7,
 
-    # # 🔥 FALSE INTERRUPTION HANDLING
-    false_interruption_timeout=2.5,
+    false_interruption_timeout=1.2,
     resume_false_interruption=True,
 
-    preemptive_generation=False,
+    preemptive_generation=True,
     )
 
     # ==============================
@@ -938,12 +746,14 @@ Rules:
     def on_user_state(ev):
         nonlocal user_spoke
         nonlocal last_user_speech_time
-        utterance_buffer = ""
-        utterance_timer = None
-        UTTERANCE_TIMEOUT = 0.8
+        # utterance_buffer = ""
+        # utterance_timer = None
+        # UTTERANCE_TIMEOUT = 0.8
         if ev.new_state == "speaking":
             user_spoke = True
             _timings["user_speech_start"] = time.perf_counter()
+            last_user_speech_time = time.perf_counter()
+
             print(f"🎤 User started speaking")
         elif ev.new_state == "listening" and "user_speech_start" in _timings:
             dur = (time.perf_counter() - _timings["user_speech_start"]) * 1000
@@ -952,46 +762,6 @@ Rules:
             print(f"🔇 User stopped speaking ({dur:.0f}ms)")
 
 
-    async def process_user_sentence(text):
-
-        intent = await detect_intent(text)
-        signal = await detect_sales_signal(text)
-
-        print("User:", text)
-        print("Intent:", intent)
-        print("Signal:", signal)
-
-        if signal["buying_intent"]:
-            lead["interest_score"] += 2
-
-        if signal["needs_information"]:
-            lead["interest_score"] += 1
-
-        if signal["negative_intent"]:
-            lead["negative_signals"] += 1
-
-        if lead["interest_score"] >= TRANSFER_SCORE and not transfer_initiated:
-
-            await session.say(
-            "अच्छा सर, मैं आपको हमारे TVS showroom expert से connect कर देती हूँ.",
-            allow_interruptions=True
-        )
-
-            await transfer_to_agent(ctx)
-            return
-
-        await handle_stage(session, ctx, intent, text)
-
-    async def process_after_pause():
-
-        nonlocal utterance_buffer
-
-        await asyncio.sleep(UTTERANCE_TIMEOUT)
-
-        text = utterance_buffer.strip()
-        utterance_buffer = ""
-
-        await process_user_sentence(text)
 
     @session.on("agent_state_changed")
     def on_agent_state(ev):
@@ -1043,22 +813,6 @@ Rules:
             # Record latency in transcript
             # transcript.add_agent_turn("", response_latency, think_dur)
 
-    @session.on("user_input_transcribed")
-    def on_transcription(ev):
-
-        if not ev.is_final or not ev.transcript.strip():
-            return
-
-        nonlocal utterance_buffer
-        nonlocal utterance_timer
-
-        utterance_buffer += " " + ev.transcript.strip()
-
-        if utterance_timer:
-            utterance_timer.cancel()
-
-        utterance_timer = asyncio.create_task(process_after_pause())
-            
 
     @session.on("conversation_item_added")
     def on_conversation_item(ev):
@@ -1136,14 +890,16 @@ Rules:
     # ==============================
     # 4️⃣ Start Agent
     # ==============================
+    agent=HindiAssistant(ctx)
 
     await session.start(
         room=ctx.room,
-        agent=HindiAssistant(),
+        agent=agent,
+        
         # publish_audio=True,
     )
     # await asyncio.sleep(1)
-    await greeting_flow(session)
+    # await greeting_flow(session)
     # asyncio.create_task(silence_monitor(session, 10))
 
     

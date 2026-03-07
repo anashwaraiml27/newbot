@@ -1,34 +1,44 @@
 {
   "call_metadata": {
     "phone_number": "+919958793589",
-    "room_name": "room-8CE79Dw4cAJF",
-    "start_time": "2026-03-06T11:45:14.002330",
-    "end_time": "2026-03-06T11:45:55.048222",
-    "duration_seconds": 41,
-    "total_turns": 4,
+    "room_name": "room-2K3BprnUjXBD",
+    "start_time": "2026-03-07T07:39:53.755387",
+    "end_time": "2026-03-07T07:41:31.730516",
+    "duration_seconds": 98,
+    "total_turns": 6,
     "avg_response_latency_ms": 0,
     "latencies_ms": []
   },
   "transcript": [
     {
       "role": "assistant",
-      "text": "नमस्ते सर, मैं TVS Motors से Aditi बोल रही हूँ.",
-      "timestamp": "2026-03-06T11:45:30.034214"
+      "text": "Namaste sir, main Aditi bol rahi hoon TVS Motors se, kya aapke paas thodi der baat karne ka samay hai?",
+      "timestamp": "2026-03-07T07:40:17.374188"
     },
     {
       "role": "assistant",
-      "text": "क्या अभी बात करने के लिए आपके पास एक मिनट है?",
-      "timestamp": "2026-03-06T11:45:33.751373"
+      "text": "Namaste sir, main Aditi bol rahi hoon TVS Motors se, kya aapke paas thodi der baat karne ka samay hai?",
+      "timestamp": "2026-03-07T07:40:32.139711"
     },
     {
       "role": "assistant",
-      "text": "धन्यवाद सर। क्या आप इस समय नई TVS बाइक खरीदने के बारे में सोच रहे हैं?",
-      "timestamp": "2026-03-06T11:45:43.987296"
+      "text": "Main aapko TVS ki bikes aur scooters ke baare mein batana chahti hoon, kya aapko",
+      "timestamp": "2026-03-07T07:40:38.327867"
     },
     {
       "role": "assistant",
-      "text": "ठीक है सर। भविष्य में अगर आपको TVS बाइक की",
-      "timestamp": "2026-03-06T11:45:52.587584"
+      "text": "Achha, to sir, kya aap bike ya scooter kharidne ki soch rahe hain? umm... aapko pata hai ki humare paas kayi achhi models hain...",
+      "timestamp": "2026-03-07T07:40:47.221213"
+    },
+    {
+      "role": "assistant",
+      "text": "Sir, aapka current vehicle kya hai, kya aap pehle se hi koi bike ya scooter use kar rahe hain?",
+      "timestamp": "2026-03-07T07:41:01.419940"
+    },
+    {
+      "role": "assistant",
+      "text": "Achha, to aapko scooter ka experience hai, sir, kya aap abhi bhi Honda scooter use karte hain ya aapko koi naya scooter lena hai, umm... TVS ki scooters bhi bahut achhi hain...",
+      "timestamp": "2026-03-07T07:41:19.451072"
     }
   ]
 }

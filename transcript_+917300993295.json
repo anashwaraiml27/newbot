@@ -1,29 +1,39 @@
 {
   "call_metadata": {
     "phone_number": "+917300993295",
-    "room_name": "room-sesyDuoTGiDw",
-    "start_time": "2026-03-07T04:06:50.254155",
-    "end_time": "2026-03-07T04:07:26.589581",
-    "duration_seconds": 36,
-    "total_turns": 3,
+    "room_name": "room-afkkCvxtjaRW",
+    "start_time": "2026-03-07T11:47:59.605187",
+    "end_time": "2026-03-07T11:49:11.160730",
+    "duration_seconds": 72,
+    "total_turns": 5,
     "avg_response_latency_ms": 0,
     "latencies_ms": []
   },
   "transcript": [
     {
       "role": "assistant",
-      "text": "नमस्ते सर, मैं TVS Motors से Aditi बोल रही हूँ। क्या अभी बात करने के लिए आपके पास एक मिनट है?",
-      "timestamp": "2026-03-07T04:07:02.380551"
+      "text": "Namaste sir, main Aditi bol rahi hoon TVS Motors se, kya aapko thodi der baat karne ka samay milega?",
+      "timestamp": "2026-03-07T11:48:16.845380"
     },
     {
       "role": "assistant",
-      "text": "आपको कौन सी बाइक लेनी है?",
-      "timestamp": "2026-03-07T04:07:10.138030"
+      "text": "Hum TVS Motors se isliye call kar rahe hain kyunki humein lagta hai ki aapko bike ya scooter lena ho sakta hai, aapko kya hum is bare mein thodi der baat kar sakte hain?",
+      "timestamp": "2026-03-07T11:48:28.155847"
     },
     {
       "role": "assistant",
-      "text": "अच्छा सर,",
-      "timestamp": "2026-03-07T04:07:23.868847"
+      "text": "Achha, toh aapko bike ya scooter lena ho sakta hai, kya aap already koi vehicle use kar rahe hain ya phir pehli baar lena chahte hain?",
+      "timestamp": "2026-03-07T11:48:40.627706"
+    },
+    {
+      "role": "assistant",
+      "text": "Achha, toh aap pehle se hi bike use kar rahe hain, kaun si city se aap hain, humare paas uss city mein bhi TVS showroom hai?",
+      "timestamp": "2026-03-07T11:48:50.567559"
+    },
+    {
+      "role": "assistant",
+      "text": "Achha, Haldwani, umm... toh aapko agar TVS ki koi bike ya scooter leni ho toh main aapko Haldwani ke showroom se judwa sakti hoon, kya aapko hum showroom ke expert se baat karni hai?",
+      "timestamp": "2026-03-07T11:49:03.581682"
     }
   ]
 }
